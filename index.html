@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.3.0' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title>UHDMOVIES - Download 4K HD Movies, Dual Audio, 1080p 10BIT</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+    /* ------------------------------------------------
+       UHDMOVIES CLONE STYLE (Light/Clean)
+       ------------------------------------------------ */
+    :root {
+        --bg-body: #f0f0f0;
+        --bg-content: #ffffff;
+        --accent-yellow: #f5c518; /* IMDb Yellow */
+        --accent-red: #d32f2f; /* Download Red */
+        --text-main: #333333;
+        --text-light: #666666;
+        --border: #e0e0e0;
+        --btn-grad: linear-gradient(to bottom, #d9534f 0%, #c9302c 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        font-size: 14px;
+        line-height: 1.6;
+        padding-top: 60px;
+    }
+
+    a { text-decoration: none; color: inherit; transition:0.2s; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    /* --- HEADER --- */
+    header {
+        position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+        background: #fff; border-bottom: 3px solid var(--accent-yellow);
+        z-index: 1000; display: flex; align-items: center; justify-content: space-between;
+        padding: 0 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .logo { font-size: 24px; font-weight: 900; text-transform: uppercase; color: #000; letter-spacing: -1px; }
+    .logo span { color: var(--accent-yellow); }
+
+    /* --- LAYOUT (Boxed with Sidebar) --- */
+    .wrapper {
+        max-width: 1200px; margin: 20px auto;
+        display: flex; gap: 20px; padding: 0 10px;
+    }
+    
+    .main-content { flex: 3; }
+    .sidebar { flex: 1; display: none; } /* Hidden on mobile by default */
+
+    @media(min-width: 900px) { .sidebar { display: block; } }
+
+    /* --- GRID --- */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: #fff; border: 1px solid #ddd;
+        cursor: pointer; transition: transform 0.2s;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+    .poster-wrap {
+        position: relative; width: 100%; padding-top: 140%; overflow: hidden;
+    }
+    .poster-img {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .card-body { padding: 10px; text-align: center; }
+    .card-title {
+        font-size: 13px; font-weight: 700; line-height: 1.4;
+        color: #333; height: 38px; overflow: hidden;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    }
+
+    /* --- SINGLE POST --- */
+    #singleView { display: none; background: #fff; padding: 20px; border: 1px solid #ddd; }
+
+    .post-title {
+        text-align: center; font-size: 22px; font-weight: 700;
+        margin-bottom: 20px; line-height: 1.3;
+    }
+    
+    .yellow-tag {
+        background: var(--accent-yellow); color: #000;
+        font-size: 11px; font-weight: 700; padding: 2px 6px;
+        border-radius: 3px; vertical-align: middle; margin-right: 5px;
+    }
+
+    .center-img {
+        display: block; margin: 0 auto 20px auto;
+        max-width: 400px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .info-box {
+        background: #f9f9f9; border: 1px solid #eee;
+        padding: 15px; margin: 20px 0; font-size: 13px; text-align: center;
+    }
+
+    /* RED DOWNLOAD BUTTONS (G-Drive Style) */
+    .dl-block {
+        border-top: 1px solid #eee; padding: 20px 0; text-align: center;
+    }
+    .dl-info { font-weight: 700; font-size: 14px; margin-bottom: 10px; display: block; }
+    .dl-size { color: var(--accent-red); font-weight: 700; font-size: 12px; }
+
+    .btn-red {
+        display: inline-block; padding: 8px 25px;
+        background: var(--btn-grad); color: #fff;
+        font-weight: 700; border-radius: 4px; border: 1px solid #ac2925;
+        font-size: 13px; margin: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .btn-red:hover { opacity: 0.9; }
+
+    /* SIDEBAR WIDGETS */
+    .widget-box {
+        background: #fff; border: 1px solid #ddd; padding: 15px; margin-bottom: 20px;
+    }
+    .widget-title { font-weight: 700; font-size: 14px; border-bottom: 2px solid var(--accent-yellow); padding-bottom: 5px; margin-bottom: 10px; }
+    
+    .tg-btn {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        background: #fff; border: 2px solid #0088cc; color: #0088cc;
+        padding: 10px; font-weight: 700; border-radius: 5px;
+    }
+    .tg-btn i { font-size: 20px; }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+        background: #eee; color: #555; font-size: 11px;
+        padding: 4px 8px; border-radius: 10px; border: 1px solid #ddd;
+    }
+
+    .back-btn { cursor: pointer; color: #555; font-weight: 600; margin-bottom: 15px; display: inline-block; }
+    
+    /* Loader */
+    .loader { text-align: center; padding: 50px; color: #888; }
+    
+    .episode-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 15px 0;
+    }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo" onclick="app.home()">UHD<span>MOVIES</span></div>
+    <div style="font-size:18px; cursor:pointer;"><i class="fas fa-search"></i></div>
+</header>
+
+<div class="wrapper">
+    
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-content">
+        
+        <!-- HOME GRID -->
+        <div id="homeView">
+            <div id="loader" class="loader"><i class="fas fa-circle-notch fa-spin"></i> Loading...</div>
+            <div class="grid" id="grid"></div>
+            
+            <div style="text-align:center; margin-top:30px;">
+                <button onclick="app.more()" style="padding:10px 30px; background:var(--accent-yellow); border:none; color:#000; font-weight:700; cursor:pointer;">Next Page</button>
+            </div>
+        </div>
+
+        <!-- SINGLE POST -->
+        <div id="singleView">
+            <div class="back-btn" onclick="app.home()">&#8592; Back to Home</div>
+            <div id="postBody"></div>
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR (Right Side) -->
+    <div class="sidebar">
+        
+        <!-- Telegram Widget -->
+        <div class="widget-box">
+            <div class="widget-title">Telegram Channel</div>
+            <a href="https://tghubfile.pages.dev/" class="tg-btn">
+                <i class="fab fa-telegram-plane"></i> Join us on Telegram
+            </a>
+        </div>
+
+        <!-- Search Widget -->
+        <div class="widget-box">
+            <div class="widget-title">Search</div>
+            <input type="text" placeholder="Type here..." style="width:100%; padding:8px; border:1px solid #ddd; margin-bottom:10px;">
+            <button style="width:100%; background:var(--accent-yellow); border:none; padding:8px; font-weight:700;">SEARCH</button>
+        </div>
+
+        <!-- Tags Cloud -->
+        <div class="widget-box">
+            <div class="widget-title">Tags</div>
+            <div class="tag-cloud">
+                <span class="tag">4K HDR</span> <span class="tag">1080p 10Bit</span> 
+                <span class="tag">Dual Audio</span> <span class="tag">Netflix</span>
+                <span class="tag">WEB-DL</span> <span class="tag">HEVC</span>
+                <span class="tag">Marvel</span> <span class="tag">Series</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div style='display:none'><b:section id='main' showaddelement='no'/></div>
+
+<script>
+//<![CDATA[
+    /* CONFIGURATION */
+    const MY_LINK = "https://tghubfile.pages.dev/";
+    
+    /* RSS FEEDS - आपका RSS फीड */
+    const FEEDS = [
+        "https://rss.app/feeds/7657q0fvAWtRXLVK.xml"
+    ];
+
+    const app = {
+        db: [],
+        page: 12,
+        seriesEpisodes: {},
+
+        init: async function() {
+            await this.fetch();
+            this.render();
+        },
+
+        fetch: async function() {
+            try {
+                document.getElementById('loader').style.display = 'block';
+                
+                const reqs = FEEDS.map(u => 
+                    fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(u)}`)
+                    .then(r => r.json()).catch(e=>null)
+                );
+                
+                const res = await Promise.all(reqs);
+                let fresh = [];
+                
+                res.forEach(r => {
+                    if(r && r.status === 'ok') {
+                        r.items.forEach(item => {
+                            const formattedItem = this.format(item);
+                            fresh.push(formattedItem);
+                            
+                            if(formattedItem.isSeries && formattedItem.season) {
+                                const seriesKey = formattedItem.seriesTitle;
+                                if(!this.seriesEpisodes[seriesKey]) {
+                                    this.seriesEpisodes[seriesKey] = [];
+                                }
+                                this.seriesEpisodes[seriesKey].push(formattedItem);
+                            }
+                        });
+                    }
+                });
+                
+                if(fresh.length) {
+                    const uniqueItems = [];
+                    const titles = new Set();
+                    
+                    fresh.forEach(item => {
+                        if(!titles.has(item.title)) {
+                            titles.add(item.title);
+                            uniqueItems.push(item);
+                        }
+                    });
+                    
+                    this.db = uniqueItems;
+                    document.getElementById('loader').style.display = 'none';
+                    this.render();
+                }
+            } catch(e) { 
+                console.log("Error fetching RSS:", e);
+                document.getElementById('loader').style.display = 'none';
+            }
+        },
+
+        format: function(item) {
+            // इमेज निकालें
+            let img = "https://via.placeholder.com/300x450?text=UHDMovies";
+            if(item.thumbnail) img = item.thumbnail;
+            else if(item.enclosure?.link) img = item.enclosure.link;
+            else {
+                const m = /<img[^>]+src="([^">]+)"/.exec(item.description || item.content || '');
+                if(m && m[1]) img = m[1];
+            }
+            
+            let title = item.title || 'Untitled';
+            
+            // सीरीज डिटेक्ट करें
+            let isSeries = false;
+            let season = null;
+            let episode = null;
+            let seriesTitle = title;
+            
+            const episodeMatch = title.match(/S(\d+)E(\d+)|Season[\s]?(\d+)[\s]?Episode[\s]?(\d+)|EP[\s]?(\d+)/i);
+            if(episodeMatch) {
+                isSeries = true;
+                if(episodeMatch[1] && episodeMatch[2]) {
+                    season = parseInt(episodeMatch[1]);
+                    episode = parseInt(episodeMatch[2]);
+                } else if(episodeMatch[3] && episodeMatch[4]) {
+                    season = parseInt(episodeMatch[3]);
+                    episode = parseInt(episodeMatch[4]);
+                } else if(episodeMatch[5]) {
+                    episode = parseInt(episodeMatch[5]);
+                    season = 1;
+                }
+                
+                seriesTitle = title.replace(/\s?S\d+E\d+.*$/i, '')
+                                   .replace(/\s?Season\s?\d+.*$/i, '')
+                                   .replace(/\s?EP?\s?\d+.*$/i, '')
+                                   .trim();
+            }
+            
+            const type = isSeries ? "Series" : "Movie";
+            
+            // बिना रैंडम ऑडियो/ईयर के साफ टाइटल
+            let displayTitle = `Download ${title}`;
+            if(isSeries && season) {
+                displayTitle = `Download ${seriesTitle} (Season ${season})`;
+            }
+            
+            return {
+                id: 'item_' + Date.now() + Math.random().toString(36).substr(2, 9),
+                title: displayTitle,
+                originalTitle: title,
+                img: img,
+                desc: item.description ? 
+                      item.description.replace(/<[^>]*>?/gm, '').substring(0, 200) : 
+                      "High-quality movie with best audio and video quality. Available in multiple formats.",
+                type: type,
+                isSeries: isSeries,
+                season: season || 1,
+                episode: episode,
+                seriesTitle: seriesTitle,
+                quality: isSeries ? "4K | 1080p" : "1080p 10BIT",
+                audio: isSeries ? "Dual Audio (Hindi-English)" : "English Audio",
+                size: type === "Series" ? "[2.93 GB/Ep]" : "[2.8GB]"
+            };
+        },
+
+        render: function() {
+            const grid = document.getElementById('grid');
+            const show = this.db.slice(0, this.page);
+            
+            if(show.length === 0) {
+                grid.innerHTML = '<div style="text-align:center; padding:50px; color:#888;">No posts found. Please check RSS feed.</div>';
+                return;
+            }
+            
+            grid.innerHTML = show.map(p => `
+                <div class="card" onclick="app.open('${p.id}')">
+                    <div class="poster-wrap">
+                        <img class="poster-img" src="${p.img}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/300x450?text=UHDMovies'">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">${p.title}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('loader').style.display = 'none';
+        },
+
+        open: function(id) {
+            const p = this.db.find(x => x.id === id);
+            if(!p) return;
+
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('singleView').style.display = 'block';
+            window.scrollTo(0,0);
+
+            let buttonsHTML = "";
+            
+            if(p.isSeries && p.seriesTitle && this.seriesEpisodes[p.seriesTitle]) {
+                const episodes = this.seriesEpisodes[p.seriesTitle];
+                const sortedEpisodes = episodes.sort((a, b) => (a.episode || 0) - (b.episode || 0));
+                
+                buttonsHTML = `
+                    <div class="dl-block">
+                        <span class="dl-info">${p.seriesTitle} - Complete Season ${p.season} <span class="dl-size">[Hindi+English]</span></span>
+                        <div class="episode-list">
+                            ${sortedEpisodes.map(ep => `
+                                <a href="${MY_LINK}" class="btn-red">Episode ${ep.episode || 'N/A'}</a>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="dl-block">
+                        <span class="dl-info">${p.seriesTitle} 1080p HEVC <span class="dl-size">[1.2GB/Ep]</span></span>
+                        <div class="episode-list">
+                            ${sortedEpisodes.map(ep => `
+                                <a href="${MY_LINK}" class="btn-red">EP ${ep.episode || 'N/A'} 1080p</a>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } 
+            else if(p.type === "Series") {
+                buttonsHTML = `
+                    <div class="dl-block">
+                        <span class="dl-info">${p.title} 480p [Hindi] <span class="dl-size">[150MB/Ep]</span></span>
+                        <div class="episode-list">
+                            <a href="${MY_LINK}" class="btn-red">Episode 1</a>
+                            <a href="${MY_LINK}" class="btn-red">Episode 2</a>
+                            <a href="${MY_LINK}" class="btn-red">Episode 3</a>
+                            <a href="${MY_LINK}" class="btn-red">Episode 4</a>
+                            <a href="${MY_LINK}" class="btn-red">Episode 5</a>
+                            <a href="${MY_LINK}" class="btn-red">Episode 6</a>
+                        </div>
+                    </div>
+                    <div class="dl-block">
+                        <span class="dl-info">${p.title} 1080p HEVC <span class="dl-size">[1.2GB/Ep]</span></span>
+                        <div class="episode-list">
+                            <a href="${MY_LINK}" class="btn-red">EP 1 1080p</a>
+                            <a href="${MY_LINK}" class="btn-red">EP 2 1080p</a>
+                            <a href="${MY_LINK}" class="btn-red">EP 3 1080p</a>
+                            <a href="${MY_LINK}" class="btn-red">EP 4 1080p</a>
+                            <a href="${MY_LINK}" class="btn-red">EP 5 1080p</a>
+                            <a href="${MY_LINK}" class="btn-red">EP 6 1080p</a>
+                        </div>
+                    </div>
+                `;
+            } 
+            else {
+                buttonsHTML = `
+                    <div class="dl-block">
+                        <span class="dl-info">${p.title} 480p BluRay x264 <span class="dl-size">[400MB]</span></span>
+                        <a href="${MY_LINK}" class="btn-red">Download (G-Drive)</a>
+                    </div>
+                    <div class="dl-block">
+                        <span class="dl-info">${p.title} 720p BluRay x264 <span class="dl-size">[1.2GB]</span></span>
+                        <a href="${MY_LINK}" class="btn-red">Download (G-Drive)</a>
+                    </div>
+                    <div class="dl-block">
+                        <span class="dl-info">${p.title} 1080p 10Bit HEVC <span class="dl-size">[2.8GB]</span></span>
+                        <a href="${MY_LINK}" class="btn-red">Download (G-Drive)</a>
+                    </div>
+                    <div class="dl-block">
+                        <span class="dl-info">${p.title} 2160p 4K HDR <span class="dl-size">[8.5GB]</span></span>
+                        <a href="${MY_LINK}" class="btn-red">Download (G-Drive)</a>
+                    </div>
+                `;
+            }
+
+            document.getElementById('postBody').innerHTML = `
+                <h1 class="post-title">
+                    <span class="yellow-tag">${p.type === 'Series' ? 'Series' : 'Movies'}</span>
+                    ${p.title}
+                </h1>
+
+                <div class="info-box">
+                    <strong>IMDb Rating:</strong> 7.8/10 | <strong>Language:</strong> ${p.audio}<br>
+                    <strong>Quality:</strong> ${p.quality} | <strong>Format:</strong> MKV | <strong>Size:</strong> ${p.size}
+                </div>
+
+                <img src="${p.img}" class="center-img" alt="${p.title}" onerror="this.src='https://via.placeholder.com/400x600?text=UHDMovies'">
+
+                <div class="info-box" style="text-align:left;">
+                    ${p.desc}... <br><br>
+                    <strong>Note:</strong> We do not host any files on our server. All files shared here are collected from the internet from various Encoders and hosted on third-party sites. We do not accept responsibility for content hosted on third-party websites.
+                </div>
+
+                <h3 style="text-align:center; border-bottom:2px solid #ddd; padding-bottom:10px; margin-top:30px;">Download Links (Google Drive)</h3>
+                
+                ${buttonsHTML}
+
+                <div class="info-box">
+                    <strong>Disclaimer:</strong> All content provided on this site is for promotional and testing purposes only. Downloading copyrighted material may be illegal in your country. We do not support piracy.
+                </div>
+            `;
+        },
+
+        home: function() {
+            document.getElementById('singleView').style.display = 'none';
+            document.getElementById('homeView').style.display = 'block';
+        },
+
+        more: function() {
+            this.page += 12;
+            this.render();
+        }
+    };
+
+    window.onload = function() {
+        app.init();
+    };
+//]]>
+</script>
+</body>
+</html>
